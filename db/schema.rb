@@ -10,11 +10,23 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_25_025012) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_27_042442) do
   create_table "posts", force: :cascade do |t|
+    t.text "body"
     t.datetime "created_at", null: false
-    t.text "description"
+    t.boolean "published", default: false, null: false
+    t.datetime "published_at"
+    t.string "slug"
     t.string "title"
+    t.datetime "updated_at", null: false
+    t.integer "views_count", default: 0, null: false
+    t.index ["slug"], name: "index_posts_on_slug", unique: true
+  end
+
+  create_table "users", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "first_name"
+    t.string "last_name"
     t.datetime "updated_at", null: false
   end
 end
