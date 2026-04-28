@@ -17,10 +17,14 @@
   </div>
 
   <div>
-    <%= form.label :description, style: "display: block" %>
-    <%= form.textarea :description %>
+    <%= form.label :body, style: "display: block" %>
+    <%= form.textarea :body %>
   </div>
 
+  <div>
+    <%= form.label :published%>
+    <%= form.check_box :publised %>
+  </div>
   <div>
     <%= form.submit %>
   </div>
