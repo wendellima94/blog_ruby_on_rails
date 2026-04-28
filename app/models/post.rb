@@ -1,7 +1,14 @@
 class Post < ApplicationRecord
-  validates :title, :description, presence: true, length: {minimum: 3}
+  validates :title, presence: true, length: {minimum: 5}
+  validates :body, presence: true, length: {minimum: 10}
+  validates :slug, presence: true, uniqueness: true
 
-  before_save do
-    self.title = self.title + "Wendel"
+  before_validation :generate_slug, on: :create
+
+  private 
+  def generate_slug
+    self.slug = title.parameterize if title.present?
   end
+  
+
 end
